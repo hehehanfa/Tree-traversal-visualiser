@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Traversal Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tree Traversal Visualization</h1>
+        <div class="header-info">
+            <h2>TA1 DSA JURY</h2>
+            <p class="student-info">Hanfa Imran • Roll No: 30</p>
+        </div>
+
+        <!-- Tree Building Controls -->
+        <div class="controls">
+            <div class="input-group">
+                <input type="text" id="nodeValue" placeholder="Enter value (A-Z or 0-9)" maxlength="2">
+                <button onclick="setRoot()">Set Root</button>
+                <button onclick="addLeftChild()">Add Left Child</button>
+                <button onclick="addRightChild()">Add Right Child</button>
+            </div>
+            
+            <div class="input-group">
+                <select id="selectNode">
+                    <option value="">Select Parent Node</option>
+                </select>
+                <button onclick="clearTree()">Clear Tree</button>
+            </div>
+        </div>
+
+        <!-- Traversal Controls -->
+        <div class="controls">
+            <button onclick="traverse('preorder')" class="traversal-btn">Pre-Order</button>
+            <button onclick="traverse('inorder')" class="traversal-btn">In-Order</button>
+            <button onclick="traverse('postorder')" class="traversal-btn">Post-Order</button>
+            <button onclick="resetTraversal()" class="reset-btn">Reset Colors</button>
+        </div>
+
+        <!-- Info Display -->
+        <div class="info">
+            <div class="info-box">
+                <h3>Traversal Result:</h3>
+                <p id="traversalResult">None</p>
+            </div>
+        </div>
+
+        <!-- Tree Display -->
+        <div class="tree-container">
+            <canvas id="treeCanvas" width="800" height="500"></canvas>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <span class="legend-item"><span class="color-box root"></span> Root</span>
+            <span class="legend-item"><span class="color-box normal"></span> Children</span>
+            <span class="legend-item"><span class="color-box visited"></span> Visited</span>
+        </div>
+    </div>
+
+    <script src="tree.js"></script>
+</body>
+</html>
